@@ -1,0 +1,24 @@
+{
+    "intExample": 5,
+    "strExample": "Hello!",
+    "boolExample": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "idSave": 264,
+    "SavedExperience": 0.4400000274181366,
+    "SavedLevel": 9,
+    "SavedMoney": 62,
+    "EnabledToggles": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true
+    ]
+}
