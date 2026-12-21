@@ -2,14 +2,16 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
-using System.Runtime.CompilerServices;
+using YG;
 
 [CreateAssetMenu(fileName = "Wave")]
 public class Wave : State
 {
     private const int Second = 1000;
 
-    [SerializeField] private string _name = "Волна";
+    [SerializeField] private string _ruName = "Волна";
+    [SerializeField] private string _enName = "Wave";
+    [SerializeField] private string _trName = "Dalga";
     [SerializeField] private int _countEnimies;
     [SerializeField] private float _timeBeforeCreation;
     [SerializeField] private float _chanceFirstSpiritAppearing;
@@ -36,7 +38,7 @@ public class Wave : State
 
     public override void Enter()
     {
-        WaveTextChanged?.Invoke($"{_name} {_game.CurrentWaveIndex + 1}");
+        WaveTextChanged?.Invoke($"{GetLocalizedName()} {_game.CurrentWaveIndex + 1}");
 
         _spiritSpawner.SetSpawn(_countEnimies, _timeBeforeCreation, new List<float>()
             {_chanceFirstSpiritAppearing, _chanceSecondSpiritAppearing, _chanceThirdSpiritAppearing});
@@ -64,6 +66,21 @@ public class Wave : State
                     _waveTask.Forget();
                 }
             }
+        }
+    }
+
+    private string GetLocalizedName()
+    {
+        switch (YG2.lang)
+        {
+            case "ru":
+                return _ruName;
+
+            case "tr":
+                return _trName;
+
+            default:
+                return _enName;
         }
     }
 

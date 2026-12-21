@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using YG;
 
 public class InputReader : MonoBehaviour
 {
@@ -38,11 +39,25 @@ public class InputReader : MonoBehaviour
 
     public float GetHorizontal()
     {
-        return Input.GetAxisRaw(Horizontal) + _fixedJoystick.Horizontal;
+        if (YG2.envir.isMobile)
+        {
+            return _fixedJoystick.Horizontal;
+        }
+        else
+        {
+            return Input.GetAxisRaw(Horizontal);
+        }
     }
 
     public float GetVertical()
     {
-        return Input.GetAxisRaw(Vertical) + _fixedJoystick.Vertical;
+        if (YG2.envir.isMobile)
+        {
+            return _fixedJoystick.Vertical;
+        }
+        else
+        {
+            return Input.GetAxisRaw(Vertical);
+        }
     }
 }

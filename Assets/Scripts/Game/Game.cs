@@ -1,4 +1,5 @@
 using UnityEngine;
+using YG;
 
 public class Game : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 60;
+
         StateMachine = new StateMachine();
         Lose = new SceneLoadingState(IndexLoseScene);
         Win = new SceneLoadingState(IndexWinScene);
