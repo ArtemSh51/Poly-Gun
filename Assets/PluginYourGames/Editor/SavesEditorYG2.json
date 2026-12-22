@@ -1,0 +1,31 @@
+{
+    "intExample": 5,
+    "strExample": "Hello!",
+    "boolExample": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "idSave": 1543,
+    "SavedExperience": 0.8199999928474426,
+    "SavedLevel": 49,
+    "SavedMoney": 1303,
+    "InteractableGunToggles": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+    ],
+    "InteractableSkinToggles": [
+        true,
+        false,
+        true,
+        false,
+        false
+    ]
+}
