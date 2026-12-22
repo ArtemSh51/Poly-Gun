@@ -1,3 +1,0 @@
-﻿Build path: C:/Users/artem/OneDrive/Рабочий стол/Game
-Build number: 32
-PluginYG version: 2.01
